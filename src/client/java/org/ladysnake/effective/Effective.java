@@ -189,7 +189,9 @@ public class Effective implements ClientModInitializer {
 				}
 				intensityHypno.set((float) Math.max(0, RenderedHypnotizingEntities.lookIntensity));
 				sTimeHypno.set((MinecraftClient.getInstance().world.getTime() + tickDelta) / 20);
-				HYPNO_SHADER.render(tickDelta);
+				if (RenderedHypnotizingEntities.lookIntensity > 0.005) {
+					HYPNO_SHADER.render(tickDelta);
+				}
 
 				if (MinecraftClient.getInstance().player.age % 20 == 0 && !MinecraftClient.getInstance().isPaused()) {
 					MinecraftClient.getInstance().player.playSound(SoundEvents.ENTITY_GLOW_SQUID_AMBIENT, (float) RenderedHypnotizingEntities.lookIntensity, (float) RenderedHypnotizingEntities.lookIntensity);
