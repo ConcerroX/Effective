@@ -150,6 +150,7 @@ public class Effective implements ClientModInitializer {
 		// hypnotizing glow squids
 		ShaderEffectRenderCallback.EVENT.register(tickDelta -> {
 			if (EffectiveConfig.shouldGlowSquidsHypnotize() && (!RenderedHypnotizingEntities.GLOWSQUIDS.isEmpty() || RenderedHypnotizingEntities.lockedIntensityTimer > 0 || RenderedHypnotizingEntities.lookIntensity > 0)) {
+				MinecraftClient.getInstance().getProfiler().push("effective_hypnotize");
 				double bestLookIntensity = 0;
 				GlowSquidEntity bestSquid = null;
 
@@ -221,6 +222,7 @@ public class Effective implements ClientModInitializer {
 				}
 
 				RenderedHypnotizingEntities.GLOWSQUIDS.clear();
+				MinecraftClient.getInstance().getProfiler().pop();
 			}
 		});
 
