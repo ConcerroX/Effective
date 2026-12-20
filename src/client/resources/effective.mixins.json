@@ -10,6 +10,8 @@
   "client": [
     "BlockMixin",
     "ClientWorldMixin",
+    "allays.AllayPositionTracker",
+    "allays.AllayTrailRenderer",
     "allays.GoldenAllayTextureSwapper",
     "chest_bubbles.UnderwaterChestRandomOpener",
     "chest_bubbles.UnderwaterEnderChestRandomOpener",

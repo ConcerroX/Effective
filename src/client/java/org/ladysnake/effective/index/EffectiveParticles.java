@@ -9,6 +9,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import org.ladysnake.effective.Effective;
 import org.ladysnake.effective.particle.*;
+import org.ladysnake.effective.particle.types.AllayTwinkleParticleType;
 import org.ladysnake.effective.particle.types.SplashParticleType;
 
 import java.util.LinkedHashMap;
@@ -31,6 +32,7 @@ public interface EffectiveParticles {
 	SimpleParticleType MIST = create("mist", FabricParticleTypes.simple(true));
 	SimpleParticleType CHORUS_PETAL = create("chorus_petal", FabricParticleTypes.simple(true));
 	SimpleParticleType FIREFLY = create("firefly", FabricParticleTypes.simple(true));
+	AllayTwinkleParticleType ALLAY_TWINKLE = create("allay_twinkle", new AllayTwinkleParticleType(true));
 
 	static void initialize() {
 		PARTICLES.keySet().forEach(particle -> Registry.register(Registries.PARTICLE_TYPE, PARTICLES.get(particle), particle));
@@ -57,5 +59,6 @@ public interface EffectiveParticles {
 		ParticleFactoryRegistry.getInstance().register(MIST, MistParticle.Factory::new);
 		ParticleFactoryRegistry.getInstance().register(CHORUS_PETAL, ChorusPetalParticle.Factory::new);
 		ParticleFactoryRegistry.getInstance().register(FIREFLY, FireflyParticle.Factory::new);
+		ParticleFactoryRegistry.getInstance().register(ALLAY_TWINKLE, AllayTwinkleParticle.Factory::new);
 	}
 }
