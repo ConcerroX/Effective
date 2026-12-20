@@ -5,4 +5,5 @@ import net.minecraft.client.render.LightmapTextureManager;
 
 public interface ParticleManagerExtension {
 	void effective$renderSoftParticles(LightmapTextureManager lightmapTextureManager, Camera camera, float partialTick);
+	void effective$renderAdditiveParticles(LightmapTextureManager lightmapTextureManager, Camera camera, float partialTick);
 }

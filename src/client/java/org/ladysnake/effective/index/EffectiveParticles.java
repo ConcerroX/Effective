@@ -8,6 +8,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.ladysnake.effective.Effective;
 import org.ladysnake.effective.particle.*;
+import org.ladysnake.effective.particle.types.AllayTwinkleParticleType;
 import org.ladysnake.effective.particle.types.SplashParticleType;
 
 import java.util.LinkedHashMap;
@@ -30,6 +31,7 @@ public interface EffectiveParticles {
 	SimpleParticleType MIST = create("mist", new SimpleParticleType(true));
 	SimpleParticleType CHORUS_PETAL = create("chorus_petal", new SimpleParticleType(true));
 	SimpleParticleType FIREFLY = create("firefly", new SimpleParticleType(true));
+	AllayTwinkleParticleType ALLAY_TWINKLE = create("allay_twinkle", new AllayTwinkleParticleType(true));
 
 	static void register(RegisterEvent event) {
 		PARTICLES.forEach((particle, id) -> event.register(RegistryKeys.PARTICLE_TYPE, id, () -> particle));
@@ -54,5 +56,6 @@ public interface EffectiveParticles {
 		event.registerSpriteSet(MIST, MistParticle.Factory::new);
 		event.registerSpriteSet(CHORUS_PETAL, ChorusPetalParticle.Factory::new);
 		event.registerSpriteSet(FIREFLY, FireflyParticle.Factory::new);
+		event.registerSpriteSet(ALLAY_TWINKLE, AllayTwinkleParticle.Factory::new);
 	}
 }

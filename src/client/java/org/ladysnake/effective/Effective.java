@@ -136,6 +136,7 @@ public class Effective {
 		// hypnotizing glow squids
 		ShaderEffectRenderCallback.EVENT.register(tickDelta -> {
 			if (EffectiveConfig.shouldGlowSquidsHypnotize() && (!RenderedHypnotizingEntities.GLOWSQUIDS.isEmpty() || RenderedHypnotizingEntities.lockedIntensityTimer > 0 || RenderedHypnotizingEntities.lookIntensity > 0)) {
+				MinecraftClient.getInstance().getProfiler().push("effective_hypnotize");
 				double bestLookIntensity = 0;
 				GlowSquidEntity bestSquid = null;
 
@@ -174,7 +175,9 @@ public class Effective {
 				}
 				intensityHypno.set((float) Math.max(0, RenderedHypnotizingEntities.lookIntensity));
 				sTimeHypno.set((MinecraftClient.getInstance().world.getTime() + tickDelta) / 20);
-				HYPNO_SHADER.render(tickDelta);
+				if (RenderedHypnotizingEntities.lookIntensity > 0.005) {
+					HYPNO_SHADER.render(tickDelta);
+				}
 
 				if (MinecraftClient.getInstance().player.age % 20 == 0 && !MinecraftClient.getInstance().isPaused()) {
 					MinecraftClient.getInstance().player.playSound(SoundEvents.ENTITY_GLOW_SQUID_AMBIENT, (float) RenderedHypnotizingEntities.lookIntensity, (float) RenderedHypnotizingEntities.lookIntensity);
@@ -207,6 +210,7 @@ public class Effective {
 				}
 
 				RenderedHypnotizingEntities.GLOWSQUIDS.clear();
+				MinecraftClient.getInstance().getProfiler().pop();
 			}
 		});
 

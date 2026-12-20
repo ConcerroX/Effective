@@ -6,6 +6,7 @@ import net.minecraft.client.particle.ParticleTextureSheet;
 import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.LightmapTextureManager;
 import org.ladysnake.effective.mixinterface.soft_particles.ParticleManagerExtension;
+import org.ladysnake.effective.render.particle.AdditiveParticleRenderType;
 import org.ladysnake.effective.render.particle.SoftParticleRenderType;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -35,6 +36,16 @@ public abstract class ParticleManagerMixin implements ParticleManagerExtension {
 		final List<ParticleTextureSheet> backup = PARTICLE_TEXTURE_SHEETS;
 
 		PARTICLE_TEXTURE_SHEETS = ImmutableList.of(SoftParticleRenderType.SOFT_PARTICLE);
+		this.renderParticles(lightmapTextureManager, camera, partialTick);
+
+		PARTICLE_TEXTURE_SHEETS = backup;
+	}
+
+	@Override
+	public void effective$renderAdditiveParticles(LightmapTextureManager lightmapTextureManager, Camera camera, float partialTick) {
+		final List<ParticleTextureSheet> backup = PARTICLE_TEXTURE_SHEETS;
+
+		PARTICLE_TEXTURE_SHEETS = ImmutableList.of(AdditiveParticleRenderType.ADDITIVE_PARTICLE);
 		this.renderParticles(lightmapTextureManager, camera, partialTick);
 
 		PARTICLE_TEXTURE_SHEETS = backup;
