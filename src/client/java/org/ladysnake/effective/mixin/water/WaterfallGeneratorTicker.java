@@ -26,7 +26,7 @@ public class WaterfallGeneratorTicker {
 	@Inject(method = "getStateForNeighborUpdate", at = @At("HEAD"))
 	protected void effective$forceParticles(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos, CallbackInfoReturnable<BlockState> cir) {
 		if (neighborState.getBlock() == Blocks.LAPIS_BLOCK && state.getBlock() == Blocks.WATER) {
-			float chance = EffectiveConfig.lapisBlockUpdateParticleChance;
+			float chance = EffectiveConfig.LAPIS_BLOCK_UPDATE_PARTICLE_CHANCE.get().floatValue();
 			if (chance > 0f) {
 				gatherWater(new HashSet<>(), world, new BlockPos.Mutable().set(pos)).forEach(waterPos -> {
 					if (world.getRandom().nextFloat() * 10f < chance) {

@@ -28,10 +28,10 @@ public class BiomeAmbientLoop extends MovingSoundInstance {
 
 	@Override
 	public void tick() {
-		final float windVolume = EffectiveConfig.windAmbienceVolume / 100f;
-		final float waterVolume = EffectiveConfig.waterAmbienceVolume / 100f;
-		final float foliageVolume = EffectiveConfig.foliageAmbienceVolume / 100f;
-		final float animalVolume = EffectiveConfig.animalAmbienceVolume / 100f;
+		final float windVolume = EffectiveConfig.WIND_AMBIENCE_VOLUME.get() / 100f;
+		final float waterVolume = EffectiveConfig.WATER_AMBIENCE_VOLUME.get() / 100f;
+		final float foliageVolume = EffectiveConfig.FOLIAGE_AMBIENCE_VOLUME.get() / 100f;
+		final float animalVolume = EffectiveConfig.ANIMAL_AMBIENCE_VOLUME.get() / 100f;
 
 		final float volumeAdjustor = switch (this.ambientConditions.type()) {
 			case WIND -> windVolume;

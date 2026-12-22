@@ -64,7 +64,7 @@ public class FireflyParticle extends SpriteBillboardParticle {
 		this.light.setColor(color.getRGB());
 		this.light.setRadius(25f * this.scale);
 		this.light.setPosition(x, y, z);
-		if (EffectiveConfig.fireflyDynamicLights) {
+		if (EffectiveConfig.FIREFLY_DYNAMIC_LIGHTS.get()) {
 			EffectiveLights.PARTICLE_LIGHTS.add(this.light);
 			lightHandle = VeilRenderSystem.renderer().getLightRenderer().addLight(light);
 		}

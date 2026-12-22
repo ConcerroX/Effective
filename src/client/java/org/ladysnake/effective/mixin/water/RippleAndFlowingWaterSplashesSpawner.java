@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class RippleAndFlowingWaterSplashesSpawner {
 	@Unique
 	private static boolean shouldSplash(World world, BlockPos pos) {
-		if (EffectiveConfig.flowingWaterSplashingDensity > 0) {
+		if (EffectiveConfig.FLOWING_WATER_SPLASHING_DENSITY.get() > 0) {
 			FluidState fluidState = world.getFluidState(pos);
 			if (!fluidState.isStill() & fluidState.getHeight() >= 0.77) {
 				BlockPos.Mutable mutable = new BlockPos.Mutable();
@@ -37,7 +37,7 @@ public class RippleAndFlowingWaterSplashesSpawner {
 
 	@Unique
 	private static boolean shouldRipple(World world, BlockPos pos) {
-		if (EffectiveConfig.rainRippleDensity > 0) {
+		if (EffectiveConfig.RAIN_RIPPLE_DENSITY.get() > 0) {
 			FluidState fluidState = world.getFluidState(pos);
 			return fluidState.isStill() && world.isRaining() && world.getBlockState(pos.add(0, 1, 0)).isAir();
 		}
@@ -49,14 +49,14 @@ public class RippleAndFlowingWaterSplashesSpawner {
 		// flowing water droplets
 		if (shouldSplash(world, pos.up())) {
 			Vec3d vec3d = state.getVelocity(world, pos);
-			for (int i = 0; i <= random.nextInt(EffectiveConfig.flowingWaterSplashingDensity); i++) {
+			for (int i = 0; i <= random.nextInt(EffectiveConfig.FLOWING_WATER_SPLASHING_DENSITY.get()); i++) {
 				world.addParticle(ParticleTypes.SPLASH, pos.getX() + .5 + EffectiveUtils.getRandomFloatOrNegative(random) / 2f, pos.getY() + 1 + random.nextFloat(), pos.getZ() + .5 + EffectiveUtils.getRandomFloatOrNegative(random) / 2f, vec3d.getX() * random.nextFloat(), random.nextFloat() / 10f, vec3d.getZ() * random.nextFloat());
 			}
 		}
 
 		// still water rain ripples
 		if (shouldRipple(world, pos)) {
-			if (random.nextInt(10) <= EffectiveConfig.rainRippleDensity) {
+			if (random.nextInt(10) <= EffectiveConfig.RAIN_RIPPLE_DENSITY.get()) {
 				if (world.getBiome(pos).value().getPrecipitation(pos) == Biome.Precipitation.RAIN && world.isSkyVisibleAllowingSea(pos)) {
 					EffectiveUtils.spawnWaterEffect(world, Vec3d.ofCenter(pos).add(random.nextFloat() - random.nextFloat(), .39f, random.nextFloat() - random.nextFloat()), 0f, 0f, 0f, EffectiveUtils.WaterEffectType.RIPPLE);
 				}

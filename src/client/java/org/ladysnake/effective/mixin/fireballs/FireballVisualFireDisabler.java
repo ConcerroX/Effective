@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FireballVisualFireDisabler {
 	@Inject(method = "doesRenderOnFire", at = @At("HEAD"), cancellable = true)
 	protected void doesRenderOnFire(CallbackInfoReturnable<Boolean> cir) {
-		if (EffectiveConfig.improvedFireballs && (Object) this instanceof AbstractFireballEntity) {
+		if (EffectiveConfig.IMPROVED_FIREBALLS.get() && (Object) this instanceof AbstractFireballEntity) {
 			cir.setReturnValue(false);
 		}
 	}

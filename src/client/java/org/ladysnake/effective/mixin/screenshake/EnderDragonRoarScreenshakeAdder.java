@@ -17,8 +17,8 @@ public abstract class EnderDragonRoarScreenshakeAdder extends AbstractSittingPha
 
 	@Inject(method = "clientTick", at = @At("HEAD"))
 	public void clientTick(CallbackInfo ci) {
-		if (EffectiveConfig.dragonScreenShake) {
-//			ScreenshakeInstance roarScreenShake = new PositionedScreenshakeInstance(60, this.dragon.getPos(), 20f, 25f, Easing.CIRC_IN_OUT).setIntensity(0.0f, EffectiveConfig.screenShakeIntensity, 0.0f);
+		if (EffectiveConfig.DRAGON_SCREEN_SHAKE.get()) {
+//			ScreenshakeInstance roarScreenShake = new PositionedScreenshakeInstance(60, this.dragon.getPos(), 20f, 25f, Easing.CIRC_IN_OUT).setIntensity(0.0f, EffectiveConfig.SCREEN_SHAKE_INTENSITY.get().floatValue(), 0.0f);
 //			ScreenshakeHandler.addScreenshake(roarScreenShake);
 		}
 	}

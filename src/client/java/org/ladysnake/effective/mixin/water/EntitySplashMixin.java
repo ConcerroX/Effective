@@ -17,7 +17,7 @@ public abstract class EntitySplashMixin {
 
 	@Inject(method = "onSwimmingStart", at = @At("TAIL"))
 	protected void onSwimmingStart(CallbackInfo callbackInfo) {
-		if (this.world.isClient && EffectiveConfig.splashes) {
+		if (this.world.isClient && EffectiveConfig.SPLASHES.get()) {
 			SplashSpawner.trySpawnSplash((Entity) (Object) this);
 		}
 	}

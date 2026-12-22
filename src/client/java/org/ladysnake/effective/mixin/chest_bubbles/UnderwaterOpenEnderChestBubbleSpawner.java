@@ -19,7 +19,7 @@ public class UnderwaterOpenEnderChestBubbleSpawner<T extends BlockEntity & LidOp
 	private static void clientTick(World world, BlockPos pos, BlockState state, EnderChestBlockEntity blockEntity, CallbackInfo ci) {
 		boolean bl = world != null;
 
-		if (EffectiveConfig.underwaterOpenChestBubbles && bl && world.random.nextInt(2) == 0) {
+		if (EffectiveConfig.UNDERWATER_OPEN_CHEST_BUBBLES.get() && bl && world.random.nextInt(2) == 0) {
 			EffectiveUtils.doUnderwaterChestLogic(world, blockEntity);
 		}
 	}

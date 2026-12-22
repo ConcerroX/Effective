@@ -18,8 +18,8 @@ public abstract class RavagerRoarScreenshakeAdder extends HostileEntity {
 
 	@Inject(method = "roar", at = @At("HEAD"))
 	public void roar(CallbackInfo ci) {
-		if (EffectiveConfig.ravagerScreenShake) {
-//			ScreenshakeInstance roarScreenShake = new PositionedScreenshakeInstance(10, this.getPos(), 20f, 25f, Easing.CIRC_IN_OUT).setIntensity(0.0f, EffectiveConfig.screenShakeIntensity, 0.0f);
+		if (EffectiveConfig.RAVAGER_SCREEN_SHAKE.get()) {
+//			ScreenshakeInstance roarScreenShake = new PositionedScreenshakeInstance(10, this.getPos(), 20f, 25f, Easing.CIRC_IN_OUT).setIntensity(0.0f, EffectiveConfig.SCREEN_SHAKE_INTENSITY.get().floatValue(), 0.0f);
 //			ScreenshakeHandler.addScreenshake(roarScreenShake);
 		}
 	}

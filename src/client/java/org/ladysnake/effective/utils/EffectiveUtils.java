@@ -56,7 +56,7 @@ public class EffectiveUtils {
 	}
 
 	public static boolean isGlowingWater(World world, BlockPos pos) {
-		return EffectiveConfig.glowingPlankton && Effective.isNightTime(world) && world.getBiome(pos).matchesKey(BiomeKeys.WARM_OCEAN);
+		return EffectiveConfig.GLOWING_PLANKTON.get() && Effective.isNightTime(world) && world.getBiome(pos).matchesKey(BiomeKeys.WARM_OCEAN);
 	}
 
 	public static Color getGlowingWaterColor(World world, BlockPos pos) {
@@ -192,6 +192,6 @@ public class EffectiveUtils {
 	}
 
 	public static int getAllayColor(AllayEntity allayEntity) {
-		return allayEntity.getUuid().hashCode() % 2 == 0 && EffectiveConfig.goldenAllays ? 0xFFC200 : 0x22CFFF;
+		return allayEntity.getUuid().hashCode() % 2 == 0 && EffectiveConfig.GOLDEN_ALLAYS.get() ? 0xFFC200 : 0x22CFFF;
 	}
 }

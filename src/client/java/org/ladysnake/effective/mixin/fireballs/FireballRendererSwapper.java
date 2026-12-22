@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class FireballRendererSwapper<T extends Entity & FlyingItemEntity> {
 	@Inject(method = "render", at = @At("HEAD"), cancellable = true)
 	public void render(T entity, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
-//		if (EffectiveConfig.improvedFireballs && entity instanceof AbstractFireballEntity fireballEntity) {
+//		if (EffectiveConfig.IMPROVED_FIREBALLS.get() && entity instanceof AbstractFireballEntity fireballEntity) {
 //			float x = (float) (MathHelper.lerp(tickDelta, fireballEntity.lastRenderX, fireballEntity.getX()));
 //			float y = (float) (MathHelper.lerp(tickDelta, fireballEntity.lastRenderY, fireballEntity.getY()));
 //			float z = (float) (MathHelper.lerp(tickDelta, fireballEntity.lastRenderZ, fireballEntity.getZ()));

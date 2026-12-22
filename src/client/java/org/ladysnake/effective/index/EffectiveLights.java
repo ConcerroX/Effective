@@ -30,9 +30,9 @@ public class EffectiveLights {
 	public static void initialize() {
 		VeilEventPlatform.INSTANCE.onVeilRenderLevelStage((stage, levelRenderer, bufferSource, matrixStack, frustumMatrix, projectionMatrix, renderTick, deltaTracker, camera, frustum) -> {
 			for (Entity entity : MinecraftClient.getInstance().world.getEntities()) {
-				if (entity instanceof GlowSquidEntity glowSquidEntity && EffectiveConfig.glowSquidDynamicLights) {
+				if (entity instanceof GlowSquidEntity glowSquidEntity && EffectiveConfig.GLOW_SQUID_DYNAMIC_LIGHTS.get()) {
 					tickGlowSquidLight(glowSquidEntity, deltaTracker);
-				} else if (entity instanceof AllayEntity allayEntity && EffectiveConfig.allayDynamicLights) {
+				} else if (entity instanceof AllayEntity allayEntity && EffectiveConfig.ALLAY_DYNAMIC_LIGHTS.get()) {
 					tickAllayLight(allayEntity, deltaTracker);
 				}
 			}

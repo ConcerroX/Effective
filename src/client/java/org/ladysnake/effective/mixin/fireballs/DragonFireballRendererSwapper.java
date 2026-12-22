@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class DragonFireballRendererSwapper {
 	@Inject(method = "render(Lnet/minecraft/entity/projectile/DragonFireballEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("HEAD"), cancellable = true)
 	public void render(DragonFireballEntity dragonFireballEntity, float f, float tickDelta, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider, int light, CallbackInfo ci) {
-//		if (EffectiveConfig.improvedDragonFireballsAndBreath) {
+//		if (EffectiveConfig.IMPROVED_DRAGON_FIREBALLS_AND_BREATH.get()) {
 //			float x = (float) (MathHelper.lerp(tickDelta, dragonFireballEntity.lastRenderX, dragonFireballEntity.getX()));
 //			float y = (float) (MathHelper.lerp(tickDelta, dragonFireballEntity.lastRenderY, dragonFireballEntity.getY()));
 //			float z = (float) (MathHelper.lerp(tickDelta, dragonFireballEntity.lastRenderZ, dragonFireballEntity.getZ()));

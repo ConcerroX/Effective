@@ -32,7 +32,7 @@ public abstract class AuraAndPetSpawner extends LivingEntity {
 			if (EffectiveConfig.shouldDisplayCosmetics() && playerAura != null && EffectiveCosmetics.AURAS_DATA.containsKey(playerAura)) {
 				// do not render in first person or if the player is invisible
 				// noinspection ConstantConditions
-				if (((EffectiveConfig.cosmetics == EffectiveConfig.CosmeticsOptions.FIRST_PERSON || MinecraftClient.getInstance().gameRenderer.getCamera().isThirdPerson()) || MinecraftClient.getInstance().player != (Object) this) && !this.isInvisible()) {
+				if (((EffectiveConfig.COSMETICS.get() == EffectiveConfig.CosmeticsOptions.FIRST_PERSON || MinecraftClient.getInstance().gameRenderer.getCamera().isThirdPerson()) || MinecraftClient.getInstance().player != (Object) this) && !this.isInvisible()) {
 					if (EffectiveCosmetics.AURAS_DATA.containsKey(playerAura)) {
 						AuraData aura = EffectiveCosmetics.AURAS_DATA.get(playerAura);
 						if (EffectiveCosmetics.AURAS_DATA.get(playerAura).shouldAddParticle(this.random, this.age)) {
@@ -47,7 +47,7 @@ public abstract class AuraAndPetSpawner extends LivingEntity {
 			if (EffectiveConfig.shouldDisplayCosmetics() && playerPet != null && EffectiveCosmetics.PETS_DATA.containsKey(playerPet)) {
 				// do not render in first person or if the player is invisible
 				//noinspection ConstantConditions
-				if (((EffectiveConfig.cosmetics == EffectiveConfig.CosmeticsOptions.FIRST_PERSON || MinecraftClient.getInstance().gameRenderer.getCamera().isThirdPerson()) || MinecraftClient.getInstance().player != (Object) this) && !this.isInvisible()) {
+				if (((EffectiveConfig.COSMETICS.get() == EffectiveConfig.CosmeticsOptions.FIRST_PERSON || MinecraftClient.getInstance().gameRenderer.getCamera().isThirdPerson()) || MinecraftClient.getInstance().player != (Object) this) && !this.isInvisible()) {
 					if (EffectiveCosmetics.PETS_DATA.containsKey(playerPet)) {
 						SimpleParticleType overhead = EffectiveCosmetics.PETS_DATA.get(playerPet);
 						if (this.age % 20 == 0) {

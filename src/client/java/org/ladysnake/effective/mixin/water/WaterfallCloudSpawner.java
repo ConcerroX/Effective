@@ -23,7 +23,7 @@ public abstract class WaterfallCloudSpawner {
 
 	@Inject(method = "setBlockState(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;II)Z", at = @At("RETURN"))
 	private void effective$flowingWaterCascade(BlockPos pos, BlockState state, int flags, int maxUpdateDepth, CallbackInfoReturnable<Boolean> cir) {
-		if (cir.getReturnValueZ() && EffectiveConfig.shouldFlowingWaterSpawnParticlesOnFirstTick && getFluidState(pos).getFluid() == Fluids.FLOWING_WATER) {
+		if (cir.getReturnValueZ() && EffectiveConfig.SHOULD_FLOWING_WATER_SPAWN_PARTICLES_ON_FIRST_TICK.get() && getFluidState(pos).getFluid() == Fluids.FLOWING_WATER) {
 			WaterfallCloudGenerators.addWaterfallCloud(World.class.cast(this), new Waterfall(pos, getFluidState(pos).getHeight() / 2f, true, new Color(0xFFFFFF)));
 		}
 	}

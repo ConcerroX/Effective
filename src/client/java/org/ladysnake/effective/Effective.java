@@ -20,7 +20,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -50,8 +52,6 @@ import org.ladysnake.satin.api.managed.ManagedCoreShader;
 import org.ladysnake.satin.api.managed.ManagedShaderEffect;
 import org.ladysnake.satin.api.managed.ShaderEffectManager;
 import org.ladysnake.satin.api.managed.uniform.Uniform1f;
-
-import eu.midnightdust.lib.config.MidnightConfig;
 
 import java.io.IOException;
 
@@ -107,8 +107,9 @@ public class Effective {
 //	}
 
 	public Effective(IEventBus modBus, ModContainer modContainer) {
+		modContainer.registerConfig(ModConfig.Type.CLIENT, EffectiveConfig.SPEC);
 		modContainer.registerExtensionPoint(IConfigScreenFactory.class,
-			(container, parent) -> MidnightConfig.getScreen(parent, MODID));
+			(container, parent) -> new ConfigurationScreen(container, parent));
 		modBus.addListener(this::onClientSetup);
 		modBus.addListener(this::registerContent);
 		modBus.addListener(this::registerParticleProviders);
@@ -128,9 +129,6 @@ public class Effective {
 		});
 
 		// Load config
-		EffectiveConfig.init(MODID, EffectiveConfig.class);
-
-		// Initialize particles and systems
 		EffectiveLights.initialize();
 
 		// hypnotizing glow squids
@@ -184,7 +182,7 @@ public class Effective {
 				}
 
 				// look at squid
-				if (EffectiveConfig.glowSquidHypnotize == EffectiveConfig.GlowSquidHypnoOptions.ATTRACT && bestSquid != null && !MinecraftClient.getInstance().isPaused()) {
+				if (EffectiveConfig.GLOW_SQUID_HYPNOTIZE.get() == EffectiveConfig.GlowSquidHypnoOptions.ATTRACT && bestSquid != null && !MinecraftClient.getInstance().isPaused()) {
 					ClientPlayerEntity player = MinecraftClient.getInstance().player;
 
 					Vec3d target = bestSquid.getPos();

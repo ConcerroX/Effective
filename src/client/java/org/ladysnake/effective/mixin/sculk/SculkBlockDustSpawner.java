@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class SculkBlockDustSpawner {
 	@Inject(method = "randomDisplayTick", at = @At("HEAD"))
 	protected void effective$spawnSculkParticles(BlockState state, World world, BlockPos pos, Random random, CallbackInfo ci) {
-		if (random.nextFloat() <= (EffectiveConfig.sculkDustDensity / 100f) && state.getBlock() == Blocks.SCULK && (world.getBlockState(pos.offset(Direction.UP, 1)).isOf(Blocks.SCULK_VEIN) || world.getBlockState(pos.offset(Direction.UP, 1)).isAir())) {
+		if (random.nextFloat() <= (EffectiveConfig.SCULK_DUST_DENSITY.get().floatValue() / 100f) && state.getBlock() == Blocks.SCULK && (world.getBlockState(pos.offset(Direction.UP, 1)).isOf(Blocks.SCULK_VEIN) || world.getBlockState(pos.offset(Direction.UP, 1)).isAir())) {
 //			boolean bright = random.nextInt(50) == 0;
 //			Color color = bright ? new Color(0x29DFEB) : new Color(0x0D1217);
 //			WorldParticleBuilder.create(Effective.PIXEL)

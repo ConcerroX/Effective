@@ -35,13 +35,6 @@ ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.effective]]
-modId = "midnightlib"
-type = "required"
-versionRange = "*"
-ordering = "NONE"
-side = "CLIENT"
-
-[[dependencies.effective]]
 modId = "satin"
 type = "required"
 versionRange = "*"

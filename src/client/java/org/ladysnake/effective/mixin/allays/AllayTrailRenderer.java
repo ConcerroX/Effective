@@ -40,17 +40,17 @@ public abstract class AllayTrailRenderer<T extends LivingEntity, M extends Entit
 
 	@Inject(method = "render(Lnet/minecraft/entity/LivingEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("TAIL"))
 	private void effective$renderAllayTrail(T entity, float yaw, float tickDelta, MatrixStack matrixStack, VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
-		if (EffectiveConfig.allayTrails == EffectiveConfig.TrailOptions.NONE || !(entity instanceof AllayEntity allayEntity) || allayEntity.isInvisible()) {
+		if (EffectiveConfig.ALLAY_TRAILS.get() == EffectiveConfig.TrailOptions.NONE || !(entity instanceof AllayEntity allayEntity) || allayEntity.isInvisible()) {
 			return;
 		}
 
-		int color = allayEntity.getUuid().hashCode() % 2 == 0 && EffectiveConfig.goldenAllays ? 0xFFC200 : 0x22CFFF;
+		int color = allayEntity.getUuid().hashCode() % 2 == 0 && EffectiveConfig.GOLDEN_ALLAYS.get() ? 0xFFC200 : 0x22CFFF;
 
-		if (EffectiveConfig.allayTrails == EffectiveConfig.TrailOptions.BOTH || EffectiveConfig.allayTrails == EffectiveConfig.TrailOptions.TRAIL) {
+		if (EffectiveConfig.ALLAY_TRAILS.get() == EffectiveConfig.TrailOptions.BOTH || EffectiveConfig.ALLAY_TRAILS.get() == EffectiveConfig.TrailOptions.TRAIL) {
 			effective$renderTrail(allayEntity, vertexConsumers, light, color);
 		}
 
-		if (EffectiveConfig.allayTrails == EffectiveConfig.TrailOptions.BOTH || EffectiveConfig.allayTrails == EffectiveConfig.TrailOptions.TWINKLE) {
+		if (EffectiveConfig.ALLAY_TRAILS.get() == EffectiveConfig.TrailOptions.BOTH || EffectiveConfig.ALLAY_TRAILS.get() == EffectiveConfig.TrailOptions.TWINKLE) {
 			if ((allayEntity.getRandom().nextInt(100) + 1) <= 5 && EffectiveUtils.isGoingFast(allayEntity) && !MinecraftClient.getInstance().isPaused()) {
 				float spreadDivider = 4f;
 				Vec3d camPos = allayEntity.getCameraPosVec(tickDelta);

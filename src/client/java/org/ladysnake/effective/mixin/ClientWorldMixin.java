@@ -56,27 +56,27 @@ public abstract class ClientWorldMixin extends World {
 
 	@ModifyConstant(method = "doRandomBlockDisplayTicks", constant = @Constant(intValue = 667))
 	public int effective$multiplyRandomBlockDisplayTicksFrequency(int constant) {
-		return Math.round(667 * EffectiveConfig.randomBlockDisplayTicksFrequencyMultiplier);
+		return Math.round(667 * EffectiveConfig.RANDOM_BLOCK_DISPLAY_TICKS_FREQUENCY_MULTIPLIER.get().floatValue());
 	}
 
 	@ModifyConstant(method = "doRandomBlockDisplayTicks", constant = @Constant(intValue = 16))
 	public int effective$overwriteRandomBlockDisplayTicksDistanceClose(int constant) {
-		return EffectiveConfig.randomBlockDisplayTicksDistanceClose;
+		return EffectiveConfig.RANDOM_BLOCK_DISPLAY_TICKS_DISTANCE_CLOSE.get();
 	}
 
 	@ModifyConstant(method = "doRandomBlockDisplayTicks", constant = @Constant(intValue = 32))
 	public int effective$overwriteRandomBlockDisplayTicksDistanceFar(int constant) {
-		return EffectiveConfig.randomBlockDisplayTicksDistanceFar;
+		return EffectiveConfig.RANDOM_BLOCK_DISPLAY_TICKS_DISTANCE_FAR.get();
 	}
 
 	@WrapWithCondition(method = "doRandomBlockDisplayTicks", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/world/ClientWorld;randomBlockDisplayTick(IIIILnet/minecraft/util/math/random/Random;Lnet/minecraft/block/Block;Lnet/minecraft/util/math/BlockPos$Mutable;)V", ordinal = 0))
 	public boolean effective$cancelRandomBlockDisplayTicksClose(ClientWorld instance, int centerX, int centerY, int centerZ, int radius, Random random, Block block, BlockPos.Mutable pos) {
-		return EffectiveConfig.randomBlockDisplayTicksDistanceClose > 0;
+		return EffectiveConfig.RANDOM_BLOCK_DISPLAY_TICKS_DISTANCE_CLOSE.get() > 0;
 	}
 
 	@WrapWithCondition(method = "doRandomBlockDisplayTicks", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/world/ClientWorld;randomBlockDisplayTick(IIIILnet/minecraft/util/math/random/Random;Lnet/minecraft/block/Block;Lnet/minecraft/util/math/BlockPos$Mutable;)V", ordinal = 1))
 	public boolean effective$cancelRandomBlockDisplayTicksFar(ClientWorld instance, int centerX, int centerY, int centerZ, int radius, Random random, Block block, BlockPos.Mutable pos) {
-		return EffectiveConfig.randomBlockDisplayTicksDistanceFar > 0;
+		return EffectiveConfig.RANDOM_BLOCK_DISPLAY_TICKS_DISTANCE_FAR.get() > 0;
 	}
 
 	@Inject(method = "randomBlockDisplayTick", slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/world/biome/Biome;getParticleConfig()Ljava/util/Optional;")),
@@ -87,10 +87,10 @@ public abstract class ClientWorldMixin extends World {
 		RegistryEntry<Biome> biome = this.getBiome(pos);
 
 		// FIREFLIES
-		if (EffectiveConfig.fireflyDensity > 0 && EffectiveUtils.isNightTime((ClientWorld) (Object) this)) {
+		if (EffectiveConfig.FIREFLY_DENSITY.get().floatValue() > 0 && EffectiveUtils.isNightTime((ClientWorld) (Object) this)) {
 			FireflySpawnSetting fireflySpawnSetting = SpawnSettings.FIREFLIES.get(biome.getKey().get());
 			if (fireflySpawnSetting != null) {
-				if (random.nextFloat() * 500f <= fireflySpawnSetting.spawnChance() * EffectiveConfig.fireflyDensity && pos.getY() > this.getSeaLevel()) {
+				if (random.nextFloat() * 500f <= fireflySpawnSetting.spawnChance() * EffectiveConfig.FIREFLY_DENSITY.get().floatValue() && pos.getY() > this.getSeaLevel()) {
 					for (int y = this.getSeaLevel(); y <= this.getSeaLevel() * 2; y++) {
 						pos.setY(y);
 						pos2.setY(y - 1);
@@ -108,9 +108,9 @@ public abstract class ClientWorldMixin extends World {
 		pos = blockPos.add(MathHelper.floor(EffectiveUtils.getRandomFloatOrNegative(this.random) * 50), MathHelper.floor(EffectiveUtils.getRandomFloatOrNegative(this.random) * 25), MathHelper.floor(EffectiveUtils.getRandomFloatOrNegative(this.random) * 50)).mutableCopy();
 
 		// WILL O' WISP
-		if (EffectiveConfig.willOWispDensity > 0) {
+		if (EffectiveConfig.WILL_O_WISP_DENSITY.get().floatValue() > 0) {
 			if (biome.matchesKey(BiomeKeys.SOUL_SAND_VALLEY)) {
-				if (random.nextFloat() * 100f <= 0.01f * EffectiveConfig.willOWispDensity) {
+				if (random.nextFloat() * 100f <= 0.01f * EffectiveConfig.WILL_O_WISP_DENSITY.get().floatValue()) {
 					if (this.getBlockState(pos).isIn(BlockTags.SOUL_FIRE_BASE_BLOCKS)) {
 						this.addParticle(Effective.WILL_O_WISP, pos.getX(), pos.getY(), pos.getZ(), 0, 0, 0);
 					}
@@ -119,7 +119,7 @@ public abstract class ClientWorldMixin extends World {
 		}
 
 		// EYES IN THE DARK
-		if ((EffectiveConfig.eyesInTheDark == EffectiveConfig.EyesInTheDarkOptions.ALWAYS || (EffectiveConfig.eyesInTheDark == EffectiveConfig.EyesInTheDarkOptions.HALLOWEEN && LocalDate.now().getMonth() == Month.OCTOBER))
+		if ((EffectiveConfig.EYES_IN_THE_DARK.get() == EffectiveConfig.EyesInTheDarkOptions.ALWAYS || (EffectiveConfig.EYES_IN_THE_DARK.get() == EffectiveConfig.EyesInTheDarkOptions.HALLOWEEN && LocalDate.now().getMonth() == Month.OCTOBER))
 			&& random.nextFloat() <= 0.00002f) {
 			this.addParticle(Effective.EYES, (double) pos.getX() + 0.5, (double) pos.getY() + 0.5, (double) pos.getZ() + 0.5, 0.0D, 0.0D, 0.0D);
 		}

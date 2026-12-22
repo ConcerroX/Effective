@@ -31,7 +31,7 @@ public class WaterfallCloudGenerators {
 	private static World lastWorld = null;
 
 	public static void addGenerator(FluidState state, BlockPos pos) {
-		if (pos == null || !EffectiveConfig.cascades || state.getFluid() != Fluids.FLOWING_WATER || generators.contains(pos)) {
+		if (pos == null || !EffectiveConfig.CASCADES.get() || state.getFluid() != Fluids.FLOWING_WATER || generators.contains(pos)) {
 			return;
 		}
 		Waterfall waterfall = getWaterfallAt(MinecraftClient.getInstance().world, pos, state);
@@ -65,12 +65,12 @@ public class WaterfallCloudGenerators {
 				}
 				scheduleParticleTick(waterfall, 6);
 				float distance = MathHelper.sqrt((float) client.player.getBlockPos().getSquaredDistance(waterfall.blockPos()));
-				if (waterfall.isSilent() || distance > EffectiveConfig.cascadeSoundDistanceBlocks || EffectiveConfig.cascadeSoundsVolume == 0 || EffectiveConfig.cascadeSoundDistanceBlocks == 0) {
+				if (waterfall.isSilent() || distance > EffectiveConfig.CASCADE_SOUND_DISTANCE_BLOCKS.get() || EffectiveConfig.CASCADE_SOUNDS_VOLUME.get() == 0 || EffectiveConfig.CASCADE_SOUND_DISTANCE_BLOCKS.get() == 0) {
 					return;
 				}
 				if (EffectiveUtils.isInCave(world, waterfall.blockPos()) == EffectiveUtils.isInCave(world, client.player.getBlockPos())
 					&& world.random.nextInt(200) == 0) { // make it so cascades underground can only be heard by players underground, and surface cascades can only be heard by players on the surface
-					client.getSoundManager().play(WaterfallSoundInstance.ambient(EffectiveSounds.AMBIENT_WATERFALL, 1.2f + world.random.nextFloat() / 10f, waterfall.blockPos(), EffectiveConfig.cascadeSoundDistanceBlocks), (int) (distance / 2));
+					client.getSoundManager().play(WaterfallSoundInstance.ambient(EffectiveSounds.AMBIENT_WATERFALL, 1.2f + world.random.nextFloat() / 10f, waterfall.blockPos(), EffectiveConfig.CASCADE_SOUND_DISTANCE_BLOCKS.get()), (int) (distance / 2));
 				}
 			});
 			generators.removeIf(waterfall -> waterfall == null || getWaterfallAt(world, waterfall.blockPos(), world.getFluidState(waterfall.blockPos())).strength() <= 0);
@@ -93,7 +93,7 @@ public class WaterfallCloudGenerators {
 		boolean isSilent = false;
 		Color mistColor = new Color(0xFFFFFF);
 
-		if (!EffectiveConfig.cascades || fluidState.getFluid() != Fluids.FLOWING_WATER || world == null) {
+		if (!EffectiveConfig.CASCADES.get() || fluidState.getFluid() != Fluids.FLOWING_WATER || world == null) {
 			return NO_WATERFALL;
 		}
 		MinecraftClient client = MinecraftClient.getInstance();
@@ -151,15 +151,15 @@ public class WaterfallCloudGenerators {
 	public static void addWaterfallCloud(World world, Waterfall waterfall) {
 		BlockPos blockPos = waterfall.blockPos();
 
-		for (int i = 0; i < EffectiveConfig.cascadeCloudDensity; i++) {
+		for (int i = 0; i < EffectiveConfig.CASCADE_CLOUD_DENSITY.get().floatValue(); i++) {
 			double offsetX = world.getRandom().nextGaussian() / 5f;
 			double offsetZ = world.getRandom().nextGaussian() / 5f;
 
 			world.addParticle(EffectiveUtils.isGlowingWater(world, waterfall.blockPos()) ? EffectiveParticles.GLOW_CASCADE : EffectiveParticles.CASCADE, blockPos.getX() + .5 + offsetX, blockPos.getY() + world.getRandom().nextFloat(), blockPos.getZ() + .5 + offsetZ, (world.getRandom().nextFloat() * waterfall.strength()) / 10f * Math.signum(offsetX), (world.getRandom().nextFloat() * waterfall.strength()) / 10f, (world.getRandom().nextFloat() * waterfall.strength()) / 10f * Math.signum(offsetZ));
 		}
 
-		if (EffectiveConfig.cascadeMistDensity > 0f && waterfall.strength() >= 1.6f) {
-			if ((world.random.nextFloat() * 100f) <= EffectiveConfig.cascadeMistDensity) {
+		if (EffectiveConfig.CASCADE_MIST_DENSITY.get().floatValue() > 0f && waterfall.strength() >= 1.6f) {
+			if ((world.random.nextFloat() * 100f) <= EffectiveConfig.CASCADE_MIST_DENSITY.get().floatValue()) {
 				double offsetX = world.getRandom().nextGaussian() / 5f;
 				double offsetZ = world.getRandom().nextGaussian() / 5f;
 

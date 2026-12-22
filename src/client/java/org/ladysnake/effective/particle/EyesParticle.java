@@ -41,7 +41,7 @@ public class EyesParticle extends SpriteBillboardParticle {
 	@Override
 	public void buildGeometry(VertexConsumer vertexConsumer, Camera camera, float tickDelta) {
 		// disable if night vision or config is set to disabled
-		if (camera.getFocusedEntity() instanceof LivingEntity && ((LivingEntity) camera.getFocusedEntity()).hasStatusEffect(StatusEffects.NIGHT_VISION) || EffectiveConfig.eyesInTheDark == EffectiveConfig.EyesInTheDarkOptions.NEVER) {
+		if (camera.getFocusedEntity() instanceof LivingEntity && ((LivingEntity) camera.getFocusedEntity()).hasStatusEffect(StatusEffects.NIGHT_VISION) || EffectiveConfig.EYES_IN_THE_DARK.get() == EffectiveConfig.EyesInTheDarkOptions.NEVER) {
 			this.markDead();
 		}
 

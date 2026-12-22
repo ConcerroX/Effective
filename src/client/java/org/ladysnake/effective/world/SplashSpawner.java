@@ -25,7 +25,7 @@ public final class SplashSpawner {
 			float amplifier = topMostEntity == entity ? 0.2f : 0.9f;
 			Vec3d impactVelocity = topMostEntity.getVelocity();
 
-			if (impactVelocity.length() < EffectiveConfig.splashThreshold) return;
+			if (impactVelocity.length() < EffectiveConfig.SPLASH_THRESHOLD.get().floatValue()) return;
 
 			float splashIntensity = Math.min(1.0f, computeSplashIntensity(impactVelocity, amplifier));
 

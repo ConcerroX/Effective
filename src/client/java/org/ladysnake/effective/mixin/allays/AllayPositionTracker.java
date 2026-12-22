@@ -20,7 +20,7 @@ public class AllayPositionTracker implements AllayPositionTrackerAccess {
 
 	@Inject(method = "tick", at = @At("HEAD"))
 	private void effective$trackPastPositions(CallbackInfo ci) {
-		if (EffectiveConfig.allayTrails != EffectiveConfig.TrailOptions.NONE) {
+		if (EffectiveConfig.ALLAY_TRAILS.get() != EffectiveConfig.TrailOptions.NONE) {
 			effective$updatePastPositions();
 		}
 	}

@@ -22,6 +22,6 @@ public class GoldenAllayTextureSwapper {
 
 	@Inject(method = "getTexture(Lnet/minecraft/entity/passive/AllayEntity;)Lnet/minecraft/util/Identifier;", at = @At("RETURN"), cancellable = true)
 	public void getTexture(AllayEntity allayEntity, CallbackInfoReturnable<Identifier> cir) {
-		cir.setReturnValue(allayEntity.getUuid().hashCode() % 2 == 0 && EffectiveConfig.goldenAllays ? GOLDEN_TEXTURE : TEXTURE);
+		cir.setReturnValue(allayEntity.getUuid().hashCode() % 2 == 0 && EffectiveConfig.GOLDEN_ALLAYS.get() ? GOLDEN_TEXTURE : TEXTURE);
 	}
 }

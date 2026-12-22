@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class FireballSmokeDisabler {
 	@WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addParticle(Lnet/minecraft/particle/ParticleEffect;DDDDDD)V", ordinal = 1))
 	private void effective$disableSmokeParticles(World world, ParticleEffect particleEffect, double x, double y, double z, double velX, double velY, double velZ, Operation<Void> voidOperation) {
-		if ((!EffectiveConfig.improvedFireballs && (Object) this instanceof AbstractFireballEntity) || (!EffectiveConfig.improvedDragonFireballsAndBreath && (Object) this instanceof DragonFireballEntity)) {
+		if ((!EffectiveConfig.IMPROVED_FIREBALLS.get() && (Object) this instanceof AbstractFireballEntity) || (!EffectiveConfig.IMPROVED_DRAGON_FIREBALLS_AND_BREATH.get() && (Object) this instanceof DragonFireballEntity)) {
 			voidOperation.call(world, particleEffect, x, y, z, velX, velY, velZ);
 		}
 	}

@@ -14,14 +14,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class SonicBoomScreenshakeAdder {
 	@Inject(method = "keepRunning(Lnet/minecraft/server/world/ServerWorld;Lnet/minecraft/entity/mob/WardenEntity;J)V", at = @At("HEAD"))
 	protected void keepRunning(ServerWorld serverWorld, WardenEntity wardenEntity, long l, CallbackInfo ci) {
-		if (EffectiveConfig.sonicBoomScreenShake && !wardenEntity.getBrain().hasMemoryModule(MemoryModuleType.SONIC_BOOM_SOUND_DELAY)
+		if (EffectiveConfig.SONIC_BOOM_SCREEN_SHAKE.get() && !wardenEntity.getBrain().hasMemoryModule(MemoryModuleType.SONIC_BOOM_SOUND_DELAY)
 			&& !wardenEntity.getBrain().hasMemoryModule(MemoryModuleType.SONIC_BOOM_SOUND_COOLDOWN)) {
 //			wardenEntity.getBrain()
 //				.getOptionalMemory(MemoryModuleType.ATTACK_TARGET)
 //				.filter(wardenEntity::isValidTarget)
 //				.filter(livingEntity -> wardenEntity.isInRange(livingEntity, 15.0, 20.0))
 //				.ifPresent(livingEntity -> {
-//					ScreenshakeInstance boomScreenShake = new PositionedScreenshakeInstance(20, wardenEntity.getPos(), 20f, 25f, Easing.CIRC_IN_OUT).setIntensity(EffectiveConfig.screenShakeIntensity, 0.0f, 0.0f);
+//					ScreenshakeInstance boomScreenShake = new PositionedScreenshakeInstance(20, wardenEntity.getPos(), 20f, 25f, Easing.CIRC_IN_OUT).setIntensity(EffectiveConfig.SCREEN_SHAKE_INTENSITY.get().floatValue(), 0.0f, 0.0f);
 //					ScreenshakeHandler.addScreenshake(boomScreenShake);
 //				});
 		}

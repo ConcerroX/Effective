@@ -22,8 +22,8 @@ public class UnderwaterEnderChestRandomOpener {
 
 	@Inject(method = "clientTick", at = @At("TAIL"))
 	private static void clientTick(World world, BlockPos pos, BlockState state, EnderChestBlockEntity blockEntity, CallbackInfo ci) {
-		if ((EffectiveConfig.underwaterChestsOpenRandomly == EffectiveConfig.ChestsOpenOptions.RANDOMLY
-			|| (EffectiveConfig.underwaterChestsOpenRandomly == EffectiveConfig.ChestsOpenOptions.ON_SOUL_SAND && world.getBlockState(pos.offset(Direction.DOWN, 1)).isOf(Blocks.SOUL_SAND)))
+		if ((EffectiveConfig.UNDERWATER_CHESTS_OPEN_RANDOMLY.get() == EffectiveConfig.ChestsOpenOptions.RANDOMLY
+			|| (EffectiveConfig.UNDERWATER_CHESTS_OPEN_RANDOMLY.get() == EffectiveConfig.ChestsOpenOptions.ON_SOUL_SAND && world.getBlockState(pos.offset(Direction.DOWN, 1)).isOf(Blocks.SOUL_SAND)))
 			&& world.isWater(pos) && world.isWater(pos.offset(Direction.UP, 1))) {
 
 			// tick down chest timers

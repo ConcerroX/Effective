@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class SittingFlamingRendererSwapper {
 	@WrapOperation(method = "clientTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addParticle(Lnet/minecraft/particle/ParticleEffect;DDDDDD)V"))
 	private void effective$swapDragonBreathParticles(World world, ParticleEffect parameters, double x, double y, double z, double velocityX, double velocityY, double velocityZ, Operation<Void> voidOperation) {
-		if (EffectiveConfig.improvedDragonFireballsAndBreath) {
+		if (EffectiveConfig.IMPROVED_DRAGON_FIREBALLS_AND_BREATH.get()) {
 //			WorldParticleBuilder.create(Effective.DRAGON_BREATH)
 //				.enableForcedSpawn()
 //				.setSpinData(SpinParticleData.create((float) (world.EffectiveUtils.getRandomFloatOrNegative(this.random) / 5f)).build())

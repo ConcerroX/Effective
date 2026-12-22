@@ -17,11 +17,11 @@ public abstract class WardenRoarScreenshakeAdder extends HostileEntity {
 //
 //	@Inject(method = "tick", at = @At("HEAD"))
 //	public void tick(CallbackInfo ci) {
-//		if (EffectiveConfig.wardenScreenShake && this.getPose().equals(EntityPose.ROARING)) {
+//		if (EffectiveConfig.WARDEN_SCREEN_SHAKE.get() && this.getPose().equals(EntityPose.ROARING)) {
 //			ticksSinceAnimationStart++;
 //			if (roarScreenShake == null) {
 //				if (ticksSinceAnimationStart >= 20) {
-//					roarScreenShake = new PositionedScreenshakeInstance(70, this.getPos(), 20f, 25f, Easing.CIRC_IN_OUT).setIntensity(0.0f, EffectiveConfig.screenShakeIntensity, 0.0f);
+//					roarScreenShake = new PositionedScreenshakeInstance(70, this.getPos(), 20f, 25f, Easing.CIRC_IN_OUT).setIntensity(0.0f, EffectiveConfig.SCREEN_SHAKE_INTENSITY.get().floatValue(), 0.0f);
 //					ScreenshakeHandler.addScreenshake(roarScreenShake);
 //				}
 //			}

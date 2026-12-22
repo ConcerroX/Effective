@@ -18,7 +18,7 @@ public abstract class DragonBreathRendererSwapper extends Entity {
 
 	@WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addImportantParticle(Lnet/minecraft/particle/ParticleEffect;DDDDDD)V"))
 	private void effective$swapDragonBreathParticles(World world, ParticleEffect parameters, double x, double y, double z, double velocityX, double velocityY, double velocityZ, Operation<Void> voidOperation) {
-//		if (EffectiveConfig.improvedDragonFireballsAndBreath && parameters == ParticleTypes.DRAGON_BREATH) {
+//		if (EffectiveConfig.IMPROVED_DRAGON_FIREBALLS_AND_BREATH.get() && parameters == ParticleTypes.DRAGON_BREATH) {
 //			WorldParticleBuilder.create(Effective.DRAGON_BREATH)
 //				.enableForcedSpawn()
 //				.setSpinData(SpinParticleData.create((float) (world.EffectiveUtils.getRandomFloatOrNegative(this.random) / 5f)).build())
