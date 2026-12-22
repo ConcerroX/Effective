@@ -73,3 +73,49 @@ mutable field net/minecraft/client/render/VertexFormatElement ELEMENTS [Lnet/min
 accessible class net/minecraft/client/render/model/SpriteAtlasManager$Atlas
 accessible field net/minecraft/client/render/model/ModelLoader ITEM_MODEL_GENERATOR Lnet/minecraft/client/render/model/json/ItemModelGenerator;
 accessible method net/minecraft/client/render/BuiltChunkStorage getRenderedChunk (Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/client/render/chunk/ChunkBuilder$BuiltChunk;
+extendable class net/minecraft/client/option/SimpleOption
+accessible method net/minecraft/client/render/chunk/BlockBufferBuilderPool <init> (Ljava/util/List;)V
+accessible field net/minecraft/world/biome/GrassColors colorMap [I
+accessible field net/minecraft/world/biome/FoliageColors colorMap [I
+accessible class net/minecraft/client/render/entity/model/ModelPart$Vertex
+accessible class net/minecraft/client/render/entity/model/ModelPart$Quad
+accessible class net/minecraft/client/texture/SpriteContents$Interpolation
+accessible class net/minecraft/client/texture/SpriteContents$Animation
+accessible class net/minecraft/client/texture/SpriteContents$AnimationFrame
+accessible class net/minecraft/client/texture/SpriteContents$AnimatorImpl
+accessible class net/minecraft/world/chunk/PalettedContainer$Data
+accessible class net/minecraft/world/chunk/PalettedContainer$DataProvider
+accessible class net/minecraft/client/render/BackgroundRenderer$FogData
+accessible class net/minecraft/client/render/BackgroundRenderer$StatusEffectFogModifier
+accessible class net/minecraft/client/texture/TextureStitcher$Holder
+accessible class net/minecraft/world/biome/Biome$Weather
+accessible method net/minecraft/client/util/math/MatrixStack$Entry <init> (Lorg/joml/Matrix4f;Lorg/joml/Matrix3f;)V
+accessible field net/minecraft/client/util/math/MatrixStack$Entry canSkipNormalization Z
+accessible method net/minecraft/client/render/BackgroundRenderer getFogModifier (Lnet/minecraft/entity/Entity;F)Lnet/minecraft/client/render/BackgroundRenderer$StatusEffectFogModifier;
+accessible class com/mojang/blaze3d/platform/GlStateManager$CapabilityTracker
+accessible class com/mojang/blaze3d/platform/GlStateManager$ColorMask
+accessible class com/mojang/blaze3d/platform/GlStateManager$DepthTestState
+accessible class net/minecraft/client/option/GameOptions$Visitor
+accessible class net/minecraft/client/option/SimpleOption$Callbacks
+accessible class net/minecraft/client/option/SimpleOption
+accessible class net/minecraft/client/render/chunk/ChunkBuilder$BuiltChunk$RebuildTask
+accessible class net/minecraft/registry/DynamicRegistryManager$Entry
+accessible method net/minecraft/client/render/RenderLayer create (Ljava/lang/String;Lnet/minecraft/client/render/VertexFormat;Lnet/minecraft/client/render/VertexFormat$DrawMode;IZZLnet/minecraft/client/render/RenderLayer$MultiPhaseParameters;)Lnet/minecraft/client/render/RenderLayer$MultiPhase;
+accessible field net/minecraft/client/texture/NativeImage pointer J
+accessible field net/minecraft/client/gl/ShaderProgram projectionMat Lnet/minecraft/client/gl/GlUniform;
+accessible field net/minecraft/client/gl/ShaderProgram modelViewMat Lnet/minecraft/client/gl/GlUniform;
+accessible field net/minecraft/client/gl/ShaderProgram textureMat Lnet/minecraft/client/gl/GlUniform;
+accessible field net/minecraft/client/gl/ShaderProgram chunkOffset Lnet/minecraft/client/gl/GlUniform;
+accessible field net/minecraft/client/gl/ShaderProgram colorModulator Lnet/minecraft/client/gl/GlUniform;
+accessible field net/minecraft/client/gl/ShaderProgram uniforms Ljava/util/List;
+accessible field net/minecraft/client/render/WorldRenderer bufferBuilders Lnet/minecraft/client/render/BufferBuilderStorage;
+accessible class net/minecraft/client/gui/widget/EntryListWidget$Entry
+accessible field com/mojang/blaze3d/platform/GlStateManager$CapabilityTracker state Z
+accessible method net/minecraft/client/gl/ShaderStage getGlRef ()I
+extendable class net/minecraft/registry/DynamicRegistryManager$Entry
+mutable field net/minecraft/client/gl/ShaderProgram projectionMat Lnet/minecraft/client/gl/GlUniform;
+mutable field net/minecraft/client/gl/ShaderProgram modelViewMat Lnet/minecraft/client/gl/GlUniform;
+mutable field net/minecraft/client/gl/ShaderProgram textureMat Lnet/minecraft/client/gl/GlUniform;
+mutable field net/minecraft/client/gl/ShaderProgram chunkOffset Lnet/minecraft/client/gl/GlUniform;
+mutable field net/minecraft/client/gl/ShaderProgram colorModulator Lnet/minecraft/client/gl/GlUniform;
+mutable field net/minecraft/client/render/WorldRenderer bufferBuilders Lnet/minecraft/client/render/BufferBuilderStorage;

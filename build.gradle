@@ -15,10 +15,28 @@ sourceSets {
 		java.srcDirs = ['src/client/java']
 		resources.srcDirs = ['src/client/resources']
 	}
+	// Dummy source sets used to remap runtime-only mod jars (see strip tasks below)
+	sodiumShell
+	irisJar
 }
 
 loom {
 	accessWidenerPath = file("src/client/resources/effective.accesswidener")
+
+	addRemapConfiguration("sodiumShellRuntime", {
+		it.sourceSet = sourceSets.sodiumShell
+		it.targetConfigurationName = "runtimeOnly"
+		it.onCompileClasspath = false
+		it.onRuntimeClasspath = true
+		it.publishingMode = net.fabricmc.loom.api.RemapConfigurationSettings.PublishingMode.NONE
+	})
+	addRemapConfiguration("irisJarRuntime", {
+		it.sourceSet = sourceSets.irisJar
+		it.targetConfigurationName = "runtimeOnly"
+		it.onCompileClasspath = false
+		it.onRuntimeClasspath = true
+		it.publishingMode = net.fabricmc.loom.api.RemapConfigurationSettings.PublishingMode.NONE
+	})
 }
 
 repositories {
@@ -54,6 +72,13 @@ repositories {
 			includeGroup "net.caffeinemc"
 		}
 	}
+
+	maven {
+		url "https://maven.sinytra.org"
+		content {
+			includeGroup "org.sinytra.forgified-fabric-api"
+		}
+	}
 }
 
 dependencies {
@@ -72,13 +97,60 @@ dependencies {
 	compileOnly("io.github.ocelot:glsl-processor:${project.glslprocessor_version}") { transitive = false }
 
 	// iris and sodium
-	modImplementation("maven.modrinth:sodium:${project.sodium_version}")
-	modImplementation("maven.modrinth:iris:${project.iris_version}")
-	modCompileOnly("net.caffeinemc:sodium-neoforge-mod:${project.sodium_mod_version}") { transitive = false }
+	// Dev env metadata stripping
+	// https://github.com/Sumire-Labs/SodiumLeafCulling-Unofficial/blob/stonecutter/build.neoforge.gradle.kts
+	modImplementation("net.caffeinemc:sodium-neoforge-mod:${project.sodium_mod_version}") { transitive = false }
+	modImplementation("org.sinytra.forgified-fabric-api:fabric-api-base:0.4.42+d1308ded19")
+	modImplementation("org.sinytra.forgified-fabric-api:fabric-block-view-api-v2:1.0.10+9afaaf8c19")
+	modImplementation("org.sinytra.forgified-fabric-api:fabric-renderer-api-v1:3.4.0+acb05a3919")
+	modImplementation("org.sinytra.forgified-fabric-api:fabric-rendering-data-attachment-v1:0.3.48+73761d2e19")
+	sodiumShellRuntime("net.caffeinemc:sodium-neoforge:${project.sodium_mod_version}") { transitive = false }
+	irisJarRuntime("maven.modrinth:iris:${project.iris_version}")
 
 	compileOnly "org.apiguardian:apiguardian-api:${project.apiguardian_version}"
 	runtimeOnly("org.anarres:jcpp:${project.jcpp_version}")
 	implementation("io.github.douira:glsl-transformer:${project.glslTransformer_version}")
+}
+
+tasks.register("stripSodiumShellJar", Jar) {
+	group = "moddev"
+	archiveBaseName = "sodium-neoforge-service"
+	archiveVersion = project.sodium_mod_version
+	destinationDirectory = layout.buildDirectory.dir("strip-mods")
+
+	from({ sourceSets.sodiumShell.runtimeClasspath.collect { zipTree(it) } })
+	exclude(
+		"META-INF/MANIFEST.MF",
+		"META-INF/neoforge.mods.toml",
+		"META-INF/jarjar/**",
+		"META-INF/services/net.neoforged.neoforgespi.locating.IModFileCandidateLocator"
+	)
+	manifest {
+		attributes(
+			"FMLModType": "LIBRARY",
+			"Automatic-Module-Name": "sodium_service"
+		)
+	}
+}
+
+tasks.register("stripIrisJar", Jar) {
+	group = "moddev"
+	archiveBaseName = "iris-stripped"
+	archiveVersion = project.iris_version
+	destinationDirectory = layout.buildDirectory.dir("strip-mods")
+
+	from({ sourceSets.irisJar.runtimeClasspath.collect { zipTree(it) } })
+	exclude(
+		"META-INF/jarjar/metadata.json",
+		"META-INF/jarjar/fabric-api-base-*.jar",
+		"META-INF/jarjar/fabric-block-view-api-v2-*.jar",
+		"META-INF/jarjar/fabric-renderer-api-v1-*.jar",
+		"META-INF/jarjar/fabric-rendering-data-attachment-v1-*.jar"
+	)
+}
+
+dependencies {
+	runtimeOnly files(tasks.named("stripSodiumShellJar"), tasks.named("stripIrisJar"))
 }
 
 processResources {
