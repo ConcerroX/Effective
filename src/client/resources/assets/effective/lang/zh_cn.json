@@ -11,6 +11,7 @@
 
   "effective.configuration.waterEffects": "水",
   "effective.configuration.splashes": "启用水花",
+  "effective.configuration.lavaSplashes": "启用熔岩水花",
   "effective.configuration.splashThreshold": "水花速度阈值",
   "effective.configuration.splashRimAlpha": "水花边缘不透明度",
   "effective.configuration.flowingWaterSplashingDensity": "流水水花密度",

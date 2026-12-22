@@ -21,4 +21,12 @@ public abstract class EntitySplashMixin {
 			SplashSpawner.trySpawnSplash((Entity) (Object) this);
 		}
 	}
+
+	@Inject(method = "tick", at = @At("TAIL"))
+	public void effective$lavaSplash(CallbackInfo callbackInfo) {
+		Entity self = (Entity) (Object) this;
+		if (this.world.isClient && EffectiveConfig.LAVA_SPLASHES.get() && !self.isOnGround() && !self.isTouchingWater() && !self.isInLava()) {
+			SplashSpawner.trySpawnLavaSplash(self);
+		}
+	}
 }

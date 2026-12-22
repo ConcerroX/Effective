@@ -32,6 +32,7 @@ public interface EffectiveParticles {
 	SimpleParticleType CHORUS_PETAL = create("chorus_petal", new SimpleParticleType(true));
 	SimpleParticleType FIREFLY = create("firefly", new SimpleParticleType(true));
 	AllayTwinkleParticleType ALLAY_TWINKLE = create("allay_twinkle", new AllayTwinkleParticleType(true));
+	SimpleParticleType LAVA_SPLASH = create("lava_splash", new SimpleParticleType(true));
 
 	static void register(RegisterEvent event) {
 		PARTICLES.forEach((particle, id) -> event.register(RegistryKeys.PARTICLE_TYPE, id, () -> particle));
@@ -57,5 +58,6 @@ public interface EffectiveParticles {
 		event.registerSpriteSet(CHORUS_PETAL, ChorusPetalParticle.Factory::new);
 		event.registerSpriteSet(FIREFLY, FireflyParticle.Factory::new);
 		event.registerSpriteSet(ALLAY_TWINKLE, AllayTwinkleParticle.Factory::new);
+		event.registerSpriteSet(LAVA_SPLASH, spriteSet -> new LavaSplashParticle.DefaultFactory(spriteSet, Effective.id("textures/entity/splash/lava_splash_0.png")));
 	}
 }

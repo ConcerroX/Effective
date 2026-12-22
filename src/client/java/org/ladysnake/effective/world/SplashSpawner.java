@@ -1,6 +1,7 @@
 package org.ladysnake.effective.world;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.FishingBobberEntity;
@@ -92,5 +93,39 @@ public final class SplashSpawner {
 	private static void spawnSplash(World world, double x, double y, double z, @Nullable SplashParticleInitialData data) {
 		SplashParticleType splash = EffectiveUtils.isGlowingWater(world, BlockPos.ofFloored(x, y, z)) ? EffectiveParticles.GLOW_SPLASH : EffectiveParticles.SPLASH;
 		world.addParticle(splash.setData(data), x, y, z, 0, 0, 0);
+	}
+
+	public static void trySpawnLavaSplash(Entity entity) {
+		Vec3d velocity = entity.getVelocity();
+		BlockPos impactPos = BlockPos.ofFloored(entity.getX() + velocity.x, entity.getY() + velocity.y, entity.getZ() + velocity.z);
+		if (entity.getWorld().getBlockState(impactPos).getBlock() != Blocks.LAVA) return;
+
+		Entity topMostEntity = entity.hasPassengers() && entity.getFirstPassenger() != null ? entity.getFirstPassenger() : entity;
+		float amplifier = topMostEntity == entity ? 0.2f : 0.9f;
+		Vec3d impactVelocity = topMostEntity.getVelocity();
+		float intensity = Math.min(
+			1.0f, (float) Math.sqrt(
+				impactVelocity.x * impactVelocity.x * 0.2 + impactVelocity.y * impactVelocity.y + impactVelocity.z * impactVelocity.z * 0.2
+			) * amplifier
+		);
+		if (intensity <= 0.05f) return;
+
+		for (int i = -10; i < 10; i++) {
+			BlockPos pos = BlockPos.ofFloored(entity.getX(), Math.round(entity.getY()) + i, entity.getZ());
+			BlockState state = entity.getWorld().getBlockState(pos);
+			if (state.getBlock() == Blocks.LAVA && state.getFluidState().isStill() && entity.getWorld().getBlockState(pos.up()).isAir()) {
+				entity.getWorld().playSound(
+					entity.getX(), Math.round(entity.getY()) + i + 0.9f, entity.getZ(),
+					SoundEvents.ITEM_BUCKET_FILL_LAVA, SoundCategory.AMBIENT,
+					1.0f, 0.8f, true
+				);
+				entity.getWorld().addParticle(
+					EffectiveParticles.LAVA_SPLASH,
+					entity.getX(), Math.round(entity.getY()) + i + 0.9f, entity.getZ(),
+					0, 0, 0
+				);
+				break;
+			}
+		}
 	}
 }

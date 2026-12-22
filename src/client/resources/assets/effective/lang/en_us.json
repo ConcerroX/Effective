@@ -11,6 +11,7 @@
 
   "effective.configuration.waterEffects": "Water",
   "effective.configuration.splashes": "Enable Splashes",
+  "effective.configuration.lavaSplashes": "Enable Lava Splashes",
   "effective.configuration.splashThreshold": "Splash Velocity Threshold",
   "effective.configuration.splashRimAlpha": "Splash Rim Alpha",
   "effective.configuration.flowingWaterSplashingDensity": "Flowing Water Splashing Density",

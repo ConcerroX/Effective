@@ -9,6 +9,7 @@ public class EffectiveConfig {
 	public static final ModConfigSpec SPEC;
 
 	public static final ModConfigSpec.BooleanValue SPLASHES;
+	public static final ModConfigSpec.BooleanValue LAVA_SPLASHES;
 	public static final ModConfigSpec.DoubleValue SPLASH_THRESHOLD;
 	public static final ModConfigSpec.IntValue FLOWING_WATER_SPLASHING_DENSITY;
 	public static final ModConfigSpec.BooleanValue CASCADES;
@@ -59,6 +60,7 @@ public class EffectiveConfig {
 		{
 			builder.push("waterEffects");
 			SPLASHES = builder.define("splashes", true);
+			LAVA_SPLASHES = builder.define("lavaSplashes", true);
 			SPLASH_THRESHOLD = builder.defineInRange("splashThreshold", 0.3, 0, 5);
 			FLOWING_WATER_SPLASHING_DENSITY = builder.defineInRange("flowingWaterSplashingDensity", 50, 0, 100);
 			CASCADES = builder.define("cascades", true);
