@@ -77,8 +77,8 @@ extendable class net/minecraft/client/option/SimpleOption
 accessible method net/minecraft/client/render/chunk/BlockBufferBuilderPool <init> (Ljava/util/List;)V
 accessible field net/minecraft/world/biome/GrassColors colorMap [I
 accessible field net/minecraft/world/biome/FoliageColors colorMap [I
-accessible class net/minecraft/client/render/entity/model/ModelPart$Vertex
-accessible class net/minecraft/client/render/entity/model/ModelPart$Quad
+accessible class net/minecraft/client/model/ModelPart$Vertex
+accessible class net/minecraft/client/model/ModelPart$Quad
 accessible class net/minecraft/client/texture/SpriteContents$Interpolation
 accessible class net/minecraft/client/texture/SpriteContents$Animation
 accessible class net/minecraft/client/texture/SpriteContents$AnimationFrame
@@ -100,7 +100,7 @@ accessible class net/minecraft/client/option/SimpleOption$Callbacks
 accessible class net/minecraft/client/option/SimpleOption
 accessible class net/minecraft/client/render/chunk/ChunkBuilder$BuiltChunk$RebuildTask
 accessible class net/minecraft/registry/DynamicRegistryManager$Entry
-accessible method net/minecraft/client/render/RenderLayer create (Ljava/lang/String;Lnet/minecraft/client/render/VertexFormat;Lnet/minecraft/client/render/VertexFormat$DrawMode;IZZLnet/minecraft/client/render/RenderLayer$MultiPhaseParameters;)Lnet/minecraft/client/render/RenderLayer$MultiPhase;
+accessible method net/minecraft/client/render/RenderLayer of (Ljava/lang/String;Lnet/minecraft/client/render/VertexFormat;Lnet/minecraft/client/render/VertexFormat$DrawMode;IZZLnet/minecraft/client/render/RenderLayer$MultiPhaseParameters;)Lnet/minecraft/client/render/RenderLayer$MultiPhase;
 accessible field net/minecraft/client/texture/NativeImage pointer J
 accessible field net/minecraft/client/gl/ShaderProgram projectionMat Lnet/minecraft/client/gl/GlUniform;
 accessible field net/minecraft/client/gl/ShaderProgram modelViewMat Lnet/minecraft/client/gl/GlUniform;
