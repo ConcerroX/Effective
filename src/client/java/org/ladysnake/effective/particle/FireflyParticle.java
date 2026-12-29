@@ -4,8 +4,11 @@ import foundry.veil.api.client.render.VeilRenderSystem;
 import foundry.veil.api.client.render.light.data.PointLightData;
 import foundry.veil.api.client.render.light.renderer.LightRenderHandle;
 import net.minecraft.block.BlockState;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.LightmapTextureManager;
+import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.particle.SimpleParticleType;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -65,7 +68,24 @@ public class FireflyParticle extends SpriteBillboardParticle {
 		this.light.setRadius(25f * this.scale);
 		this.light.setPosition(x, y, z);
 		if (EffectiveConfig.FIREFLY_DYNAMIC_LIGHTS.get()) {
-			EffectiveLights.PARTICLE_LIGHTS.add(this.light);
+			MinecraftClient.getInstance().execute(this::addLight);
+		}
+	}
+
+	@Override
+	public void buildGeometry(VertexConsumer vertexConsumer, Camera camera, float tickDelta) {
+		if (EffectiveConfig.FIREFLY_DYNAMIC_LIGHTS.get() && light != null) {
+			light.setPosition(x, y, z);
+			light.setBrightness(alpha * 4f);
+		}
+		super.buildGeometry(vertexConsumer, camera, tickDelta);
+	}
+
+	private void addLight() {
+		if (light != null && lightHandle == null) {
+			light.setPosition(x, y, z);
+			light.setBrightness(alpha * 4f);
+			EffectiveLights.PARTICLE_LIGHTS.add(light);
 			lightHandle = VeilRenderSystem.renderer().getLightRenderer().addLight(light);
 		}
 	}
@@ -78,7 +98,17 @@ public class FireflyParticle extends SpriteBillboardParticle {
 	@Override
 	public void markDead() {
 		super.markDead();
-		if (lightHandle != null) lightHandle.free();
+		MinecraftClient.getInstance().execute(this::cleanupLight);
+	}
+
+	private void cleanupLight() {
+		if (lightHandle != null) {
+			lightHandle.free();
+			lightHandle = null;
+		}
+		if (light != null) {
+			EffectiveLights.PARTICLE_LIGHTS.remove(light);
+		}
 	}
 
 	public static boolean canFlyThroughBlock(World world, BlockPos blockPos, BlockState blockState) {
@@ -89,8 +119,6 @@ public class FireflyParticle extends SpriteBillboardParticle {
 		this.prevPosX = this.x;
 		this.prevPosY = this.y;
 		this.prevPosZ = this.z;
-
-		this.light.setPosition(this.x, this.y, this.z);
 
 		// fade and die on daytime or if old enough unless fireflies can spawn any time of day
 		if (!EffectiveUtils.isNightTime(world) || this.age++ >= this.maxAge) {
@@ -110,7 +138,6 @@ public class FireflyParticle extends SpriteBillboardParticle {
 				this.alpha = Math.max(this.alpha - BLINK_STEP, 0f);
 			}
 		}
-		this.light.setBrightness(this.alpha * 4f);
 
 //		this.targetChangeCooldown -= (new Vec3d(x, y, z).squaredDistanceTo(prevPosX, prevPosY, prevPosZ) < 0.0125) ? 10 : 1;
 
@@ -156,7 +183,7 @@ public class FireflyParticle extends SpriteBillboardParticle {
 			}
 
 			this.xTarget = this.x + EffectiveUtils.getRandomFloatOrNegative(this.random) * 10;
-			this.yTarget = Math.min(Math.max(this.y + EffectiveUtils.getRandomFloatOrNegative(this.random) * 2, groundLevel), groundLevel + maxHeight);
+			this.yTarget = Math.clamp(this.y + EffectiveUtils.getRandomFloatOrNegative(this.random) * 2, groundLevel, groundLevel + maxHeight);
 			this.zTarget = this.z + EffectiveUtils.getRandomFloatOrNegative(this.random) * 10;
 
 			BlockPos targetPos = BlockPos.ofFloored(this.xTarget, this.yTarget, this.zTarget);
