@@ -13,8 +13,8 @@ import org.ladysnake.effective.render.particle.AdditiveParticleRenderType;
 public class AllayTwinkleParticle extends SpriteBillboardParticle {
 	private final SpriteProvider spriteProvider;
 
-	public AllayTwinkleParticle(ClientWorld world, double x, double y, double z, double velocityX, double velocityY, double velocityZ, SpriteProvider spriteProvider) {
-		super(world, x, y, z, velocityX, velocityY, velocityZ);
+	public AllayTwinkleParticle(ClientWorld world, double x, double y, double z, SpriteProvider spriteProvider) {
+		super(world, x, y, z);
 		this.spriteProvider = spriteProvider;
 		this.maxAge = 15;
 		this.scale = 0.12f;
@@ -25,11 +25,13 @@ public class AllayTwinkleParticle extends SpriteBillboardParticle {
 
 	@Override
 	public void tick() {
+		this.prevPosX = this.x;
+		this.prevPosY = this.y;
+		this.prevPosZ = this.z;
 		if (this.age++ >= this.maxAge) {
 			this.markDead();
 			return;
 		}
-		this.move(this.velocityX, this.velocityY, this.velocityZ);
 		this.setSprite(this.spriteProvider.getSprite(this.age, this.maxAge));
 	}
 
@@ -47,7 +49,7 @@ public class AllayTwinkleParticle extends SpriteBillboardParticle {
 
 		@Override
 		public Particle createParticle(SimpleParticleType parameters, ClientWorld world, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
-			AllayTwinkleParticle particle = new AllayTwinkleParticle(world, x, y, z, velocityX, velocityY, velocityZ, this.spriteProvider);
+			AllayTwinkleParticle particle = new AllayTwinkleParticle(world, x, y, z, this.spriteProvider);
 			if (parameters instanceof AllayTwinkleParticleType type) {
 				int color = type.color;
 				particle.setColor((color >> 16 & 0xFF) / 255f, (color >> 8 & 0xFF) / 255f, (color & 0xFF) / 255f);
